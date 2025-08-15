@@ -14,27 +14,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@Scope("request")
 @RequestMapping(value="/api")
 public class TestController1 {
     @Autowired
     User user;
 
-    //@Autowired
-    //Student student;
+    @Autowired
+    Student student;
 
     public TestController1(){
         System.out.println("Test Controller1 Initialization");
     }
 
-    /*@PostConstruct
+    @PostConstruct
     public void init(){
         System.out.println("Test Controller initialization:"+ this.hashCode()+"Student hashcode"+
                 student.hashCode() + "User hashcode: "+ user.hashCode());
-    }*/
-
-    @PostConstruct
-    public void init(){
-        System.out.println("Test Controller1 initialization:"+ this.hashCode() + "User hashcode: "+ user.hashCode());
     }
 
     @GetMapping(path="/fetchUser")
