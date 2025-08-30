@@ -11,21 +11,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(value="/api")
 public class User {
 
-    @Qualifier("onlineOrderObject")
     @Autowired
-    Order onlineOrderObject;
-
-    @Qualifier("offlineOrderObject")
-    @Autowired
-    Order offlineOrderObject;
+    Order order;
 
     @PostMapping(path="/createOrder")
     public ResponseEntity<String> createOrder(@RequestParam boolean isOnlineOrder){
-        if(isOnlineOrder){
-            onlineOrderObject.createOrder();
-        }else{
-            offlineOrderObject.createOrder();
-        }
+        order.createOrder();
         return ResponseEntity.ok("");
     }
 
