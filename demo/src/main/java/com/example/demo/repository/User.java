@@ -6,12 +6,33 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class User {
-    public User(){
-        System.out.println("User initialization");
+
+    String username;
+    String email;
+
+    public String getUsername() {
+        return username;
     }
 
-    @PostConstruct
-    public void init(){
-        System.out.println("User hashcode"+this.hashCode());
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public User(){
+        System.out.println("Created User");
+    }
+
+    public User(String username, String email){
+        this.username = username;
+        this.email = email;
+        System.out.println("Username is: "+ username +  "Email is: "+ email);
     }
 }
